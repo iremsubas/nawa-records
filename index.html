@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NAWA Records — Sound from the Deep</title>
+  <title>NAWA Records — Akıntıya Karşı Ses</title>
   <meta name="claude:search" content="Website for NAWA Records, an independent music label. Visitors scroll down through a 3D river, past swimming koi and fish schools, to the riverbed while browsing the label's releases, artist roster, a demo submission form and contact links. Dark blue, black and white, with an animated koi intro." />
-  <meta name="description" content="NAWA Records — independent music label. New releases, artists and demos." />
+  <meta name="description" content="NAWA Records — bağımsız müzik şirketi. Yeni yayınlar, sanatçılar ve demolar." />
   <meta property="og:title" content="NAWA Records" />
-  <meta property="og:description" content="Sound from the deep." />
+  <meta property="og:description" content="Akıntıya karşı ses." />
   <meta property="og:image" content="assets/logo-koi.webp" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" href="assets/logo-line.webp" type="image/webp" />
@@ -30,8 +30,8 @@
       <img src="assets/logo-koi.webp" alt="NAWA Records" class="intro-logo" />
       <div class="intro-bar"><span id="intro-progress"></span></div>
       <div class="intro-actions">
-        <button id="enter-sound" class="btn btn-solid">Dive in <small>with sound</small></button>
-        <button id="enter-silent" class="btn btn-ghost">Enter silently</button>
+        <button id="enter-sound" class="btn btn-solid" data-i18n="intro.sound">Dal <small>sesli</small></button>
+        <button id="enter-silent" class="btn btn-ghost" data-i18n="intro.silent">Sessiz gir</button>
       </div>
     </div>
   </div>
@@ -43,22 +43,23 @@
 
   <!-- ============ NAV ============ -->
   <header class="nav">
-    <a href="#top" class="nav-brand" aria-label="NAWA Records home">
+    <a href="#top" class="nav-brand" aria-label="NAWA Records ana sayfa" data-i18n-attr="aria-label:aria.home">
       <img src="assets/logo-line.webp" alt="" data-alpha data-crop="280,255,720,400" />
       <span>NAWA</span>
     </a>
     <nav class="nav-links" id="nav-links">
-      <a href="#releases">Releases</a>
-      <a href="#artists">Artists</a>
-      <a href="#about">About</a>
-      <a href="#demos">Demos</a>
-      <a href="#contact">Contact</a>
+      <a href="#releases" data-i18n="nav.releases">Yayınlar</a>
+      <a href="#artists" data-i18n="nav.artists">Sanatçılar</a>
+      <a href="#about" data-i18n="nav.about">Hakkımızda</a>
+      <a href="#demos" data-i18n="nav.demos">Demo</a>
+      <a href="#contact" data-i18n="nav.contact">İletişim</a>
     </nav>
     <div class="nav-tools">
-      <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound" aria-pressed="false">
+      <div class="lang-switch" role="group" aria-label="Dil / Language"><button data-lang="tr">TR</button><i>/</i><button data-lang="en">EN</button></div>
+      <button id="sound-toggle" class="sound-toggle" aria-label="Sesi aç/kapat" data-i18n-attr="aria-label:aria.sound" aria-pressed="false">
         <i></i><i></i><i></i><i></i>
       </button>
-      <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Menüyü aç" data-i18n-attr="aria-label:aria.menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
 
@@ -67,7 +68,7 @@
     <div class="gauge-track"><div class="gauge-fill" id="gauge-fill"></div><div class="gauge-dot" id="gauge-dot"></div></div>
     <div class="gauge-read">
       <span class="gauge-m" id="gauge-m">0</span><span class="gauge-unit">m</span>
-      <span class="gauge-zone" id="gauge-zone">Surface</span>
+      <span class="gauge-zone" id="gauge-zone">Yüzey</span>
     </div>
   </aside>
 
@@ -79,9 +80,9 @@
         <h1 class="wordmark">NAWA</h1>
         <p class="wordmark-sub">RECORDS</p>
       </div>
-      <p class="hero-tag reveal">Sound from the deep.</p>
-      <a href="#about" class="scroll-cue" aria-label="Scroll down">
-        <span>Scroll to dive</span>
+      <p class="hero-tag reveal" data-i18n="hero.tag">Akıntıya karşı ses.</p>
+      <a href="#about" class="scroll-cue" aria-label="Aşağı kaydır" data-i18n-attr="aria-label:aria.scroll">
+        <span data-i18n="hero.scroll">Dalmak için kaydır</span>
         <i></i>
       </a>
     </section>
@@ -89,13 +90,21 @@
     <!-- ABOUT -->
     <section id="about" class="section about" data-zone="Sunlight Zone">
       <div class="wrap narrow">
-        <p class="eyebrow reveal"><span>01</span> The label</p>
-        <h2 class="display reveal">Only dead fish<br/>go with the <em>flow</em>.</h2>
-        <p class="lead reveal">NAWA Records is an independent label for artists who move against the current. We don't chase trends, we don't follow the stream — we swim upstream, like the koi. If you'd rather drift along with everyone else, this probably isn't your river. Feel free to leave.</p>
+        <p class="eyebrow reveal" data-i18n="about.eyebrow"><span>01</span> Biz</p>
+        <h2 class="display reveal" data-i18n="about.title">Akıntıyla yalnızca<br/><em>ölü balıklar</em> gider.</h2>
+        <p class="lead reveal" data-i18n="about.lead">NAWA Records, akıntıya karşı yüzen sanatçılar için bağımsız bir müzik şirketi. Trendlerin peşinden koşmuyoruz, akışa kapılmıyoruz — koi gibi akıntıya karşı yüzüyoruz. Herkesle birlikte sürüklenmek istiyorsan burası senin nehrin değil. Bu sayfayı kapatabilirsin, kimse alınmaz.</p>
+        <div class="story reveal">
+          <p class="story-word" data-i18n="story.word">nevâ <span>ses, ezgi</span></p>
+          <p data-i18n="story.text">NAWA, adını ses ve ezgi anlamındaki “nevâ”dan ilham alır. Kendi sesini arayan, bulan ve duyurmak isteyen sanatçıları temsil eder. Koi ise bu yolculuğun simgesidir: hareket etmek, direnmek ve dönüşmek.</p>
+        </div>
+        <div class="story legend reveal">
+          <p class="story-word" data-i18n="legend.word">Ejderha Kapısı <span>efsane</span></p>
+          <p data-i18n="legend.text">Eski bir Çin efsanesine göre koi balıkları akıntıya karşı yüzerek nehrin kaynağındaki büyük şelaleye ulaşır. Çoğu yolda vazgeçer, akıntıya kapılır. Ama şelaleye tırmanıp tepedeki Ejderha Kapısı'ndan atlamayı başaran koi, ejderhaya dönüşür.</p>
+        </div>
         <div class="stats reveal">
-          <div><b data-count="24">0</b><span>Releases</span></div>
-          <div><b data-count="9">0</b><span>Artists</span></div>
-          <div><b data-count="1">0</b><span>River</span></div>
+          <div><b data-count="24">0</b><span data-i18n="stats.releases">Yayın</span></div>
+          <div><b data-count="9">0</b><span data-i18n="stats.artists">Sanatçı</span></div>
+          <div><b data-count="1">0</b><span data-i18n="stats.river">Nehir</span></div>
         </div>
       </div>
     </section>
@@ -104,8 +113,8 @@
     <section id="releases" class="section releases" data-zone="Twilight Zone">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow reveal"><span>02</span> Releases</p>
-          <h2 class="title reveal">New<br/>music</h2>
+          <p class="eyebrow reveal" data-i18n="rel.eyebrow"><span>02</span> Yayınlar</p>
+          <h2 class="title reveal" data-i18n="rel.title">Yeni<br/>müzik</h2>
         </div>
 
         <article class="featured reveal" id="featured"></article>
@@ -118,8 +127,8 @@
     <section id="artists" class="section artists" data-zone="Midnight Zone">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow reveal"><span>03</span> Roster</p>
-          <h2 class="title reveal">The<br/>school</h2>
+          <p class="eyebrow reveal" data-i18n="art.eyebrow"><span>03</span> Sanatçılar</p>
+          <h2 class="title reveal" data-i18n="art.title">Bizim<br/>balıklar</h2>
         </div>
         <div class="artist-grid" id="artist-grid"></div>
       </div>
@@ -128,15 +137,15 @@
     <!-- DEMOS -->
     <section id="demos" class="section demos" data-zone="Midnight Zone">
       <div class="wrap narrow">
-        <p class="eyebrow reveal"><span>04</span> Demos</p>
-        <h2 class="display reveal">Send us<br/>your sound.</h2>
-        <p class="lead reveal">We listen to everything. Send a private SoundCloud / Drive link — no attachments, no mass mails. If it resonates, we'll get in touch.</p>
+        <p class="eyebrow reveal" data-i18n="demo.eyebrow"><span>04</span> Demo</p>
+        <h2 class="display reveal" data-i18n="demo.title">Sesini<br/>bize gönder.</h2>
+        <p class="lead reveal" data-i18n="demo.lead">Her şeyi dinliyoruz. Gizli bir SoundCloud / Drive linki gönder — ek dosya ya da toplu mail yok. İçimize dokunursa sana ulaşırız.</p>
         <form class="demo-form reveal" id="demo-form">
-          <label><span>Artist name</span><input name="artist" required autocomplete="off" /></label>
-          <label><span>Email</span><input name="email" type="email" required autocomplete="off" /></label>
-          <label class="full"><span>Private link</span><input name="link" type="url" placeholder="https://" required /></label>
-          <label class="full"><span>A few words</span><textarea name="note" rows="3"></textarea></label>
-          <button class="btn btn-solid full" type="submit">Send transmission</button>
+          <label><span data-i18n="form.artist">Sanatçı adı</span><input name="artist" required autocomplete="off" /></label>
+          <label><span data-i18n="form.email">E-posta</span><input name="email" type="email" required autocomplete="off" /></label>
+          <label class="full"><span data-i18n="form.link">Gizli link</span><input name="link" type="url" placeholder="https://" required /></label>
+          <label class="full"><span data-i18n="form.note">Birkaç kelime</span><textarea name="note" rows="3"></textarea></label>
+          <button class="btn btn-solid full" type="submit" data-i18n="form.send">Gönder</button>
           <p class="form-note full" id="form-note"></p>
         </form>
       </div>
@@ -148,15 +157,15 @@
         <img src="assets/logo-line.webp" alt="NAWA Records" class="footer-logo reveal" data-alpha />
         <div class="contact-grid reveal">
           <div>
-            <h3>General</h3>
+            <h3 data-i18n="contact.general">Genel</h3>
             <a href="mailto:hello@nawarecords.com">hello@nawarecords.com</a>
           </div>
           <div>
-            <h3>Demos</h3>
+            <h3 data-i18n="contact.demos">Demo</h3>
             <a href="mailto:demos@nawarecords.com">demos@nawarecords.com</a>
           </div>
           <div>
-            <h3>Follow</h3>
+            <h3 data-i18n="contact.follow">Takip et</h3>
             <nav class="socials">
               <a href="#" target="_blank" rel="noopener">Instagram</a>
               <a href="#" target="_blank" rel="noopener">Spotify</a>
@@ -166,19 +175,20 @@
             </nav>
           </div>
           <div>
-            <h3>Newsletter</h3>
+            <h3 data-i18n="contact.news">Bülten</h3>
             <form class="newsletter" id="newsletter">
-              <input type="email" placeholder="your@email" required aria-label="Email" />
-              <button type="submit" aria-label="Subscribe">→</button>
+              <input type="email" placeholder="e-posta adresin" required aria-label="E-posta" data-i18n-attr="placeholder:news.placeholder;aria-label:aria.email" />
+              <button type="submit" aria-label="Abone ol" data-i18n-attr="aria-label:aria.subscribe">→</button>
             </form>
           </div>
         </div>
-        <p class="copyright">© <span id="year"></span> NAWA Records. All rights reserved. You've reached the riverbed — <a href="#top">swim back up ↑</a></p>
+        <p class="copyright">© <span id="year"></span> NAWA Records. <span data-i18n="footer.text">Tüm hakları saklıdır. Nehrin dibine ulaştın — <a href="#top">yüzeye dön ↑</a></span></p>
       </div>
     </section>
   </main>
 
   <script src="data.js"></script>
+  <script src="i18n.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

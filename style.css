@@ -275,3 +275,17 @@ main { position: relative; z-index: 5; }
   .reveal { transition: none; opacity: 1; transform: none; filter: none; }
   .grain { animation: none; }
 }
+
+/* name story */
+.story { margin-top: 44px; padding-left: 22px; border-left: 1px solid var(--faint); max-width: 620px; }
+.story-word { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 36px); color: var(--white); letter-spacing: .04em; }
+.story-word span { font-family: var(--sans); font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--bio); margin-left: 14px; vertical-align: middle; }
+.story + .story { margin-top: 30px; }
+.story p:last-child { margin-top: 14px; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.75; color: var(--dim); }
+
+/* language switch */
+.lang-switch { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+.lang-switch button { color: var(--white); opacity: .45; padding: 4px 2px; letter-spacing: .2em; font-size: 11px; transition: opacity .3s, color .3s; }
+.lang-switch button:hover { opacity: .85; }
+.lang-switch button[aria-pressed="true"] { opacity: 1; color: var(--bio); }
+.lang-switch i { font-style: normal; opacity: .3; }

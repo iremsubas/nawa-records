@@ -96,7 +96,10 @@ function makePortrait(a, W = 600, H = 800) {
 }
 
 /* ---------------- render content ---------------- */
-const fmtDate = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+const L = window.NAWA_LANG;
+const blurbText = (b) => (b && typeof b === "object" ? b[L.lang] || b.tr || b.en : b) || "";
+const typeText = (ty) => L.t("types")[ty] || ty;
+const fmtDate = (d) => new Date(d + "T00:00:00").toLocaleDateString(L.t("locale"), { day: "2-digit", month: "short", year: "numeric" });
 const LINK_LABELS = { spotify: "Spotify", apple: "Apple Music", youtube: "YouTube", bandcamp: "Bandcamp", soundcloud: "SoundCloud", instagram: "Instagram" };
 const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
@@ -107,22 +110,22 @@ function renderContent() {
     const el = $("#featured");
     el.classList.add("glass");
     el.innerHTML = `
-      <div class="cover"><img alt="${esc(feat.title)} cover" src="${feat.cover || makeCover(feat)}" /></div>
+      <div class="cover"><img alt="${esc(feat.title)}" src="${feat.cover || makeCover(feat)}" /></div>
       <div class="f-meta">
-        <span class="badge">Out now</span>
+        <span class="badge" data-i18n="rel.out">${L.t("rel.out")}</span>
         <h3 class="f-title">${esc(feat.title)}</h3>
         <p class="f-artist">${esc(feat.artist)}</p>
-        <div class="f-row"><span>${esc(feat.type)}</span><span>${esc(feat.cat)}</span><span>${fmtDate(feat.date)}</span></div>
-        ${feat.blurb ? `<p class="f-blurb">${esc(feat.blurb)}</p>` : ""}
+        <div class="f-row"><span data-type="${esc(feat.type)}">${esc(typeText(feat.type))}</span><span>${esc(feat.cat)}</span><span data-date="${esc(feat.date)}">${fmtDate(feat.date)}</span></div>
+        ${feat.blurb ? `<p class="f-blurb">${esc(blurbText(feat.blurb))}</p>` : ""}
         <div class="platforms">${Object.entries(feat.links || {}).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${LINK_LABELS[k] || k}</a>`).join("")}</div>
       </div>`;
   }
   $("#release-grid").innerHTML = rest.map((r, i) => `
     <a class="release reveal" style="transition-delay:${(i % 3) * 0.12}s" href="${esc(r.links?.spotify || "#")}" target="_blank" rel="noopener">
-      <div class="cover"><img loading="lazy" alt="${esc(r.title)} cover" src="${r.cover || makeCover(r, 600, i + 1)}" /></div>
+      <div class="cover"><img loading="lazy" alt="${esc(r.title)}" src="${r.cover || makeCover(r, 600, i + 1)}" /></div>
       <div class="r-info">
         <div><h3 class="r-title">${esc(r.title)}</h3><p class="r-artist">${esc(r.artist)}</p></div>
-        <span class="r-cat">${esc(r.type)} · ${esc(r.cat)}</span>
+        <span class="r-cat"><span data-type="${esc(r.type)}">${esc(typeText(r.type))}</span> · ${esc(r.cat)}</span>
       </div>
     </a>`).join("");
 
@@ -267,7 +270,7 @@ $("#enter-sound").addEventListener("click", () => enter(true));
 $("#enter-silent").addEventListener("click", () => enter(false));
 
 /* ---------------- scroll → depth ---------------- */
-const ZONES = [[0.3, "Surface"], [2.5, "Shallows"], [6, "The Current"], [10.5, "Deep Pool"], [Infinity, "Riverbed"]];
+const ZONES = [0.3, 2.5, 6, 10.5, Infinity];
 function setupScroll() {
   const gaugeFill = $("#gauge-fill"), gaugeDot = $("#gauge-dot"), gaugeM = $("#gauge-m"), gaugeZone = $("#gauge-zone");
   let lastZone = "";
@@ -291,7 +294,7 @@ function setupScroll() {
     gaugeM.textContent = shown.toFixed(1);
     gaugeFill.style.height = `${p * 100}%`;
     gaugeDot.style.top = `calc(${p * 100}% - 3px)`;
-    const zone = ZONES.find(([d]) => m < d)[1];
+    const zone = L.t("zones")[ZONES.findIndex((d) => m < d)];
     if (zone !== lastZone) { gaugeZone.textContent = zone; lastZone = zone; }
     requestAnimationFrame(tick);
   };
@@ -334,12 +337,21 @@ $("#demo-form").addEventListener("submit", (e) => {
   const f = new FormData(e.target);
   const body = `Artist: ${f.get("artist")}\nEmail: ${f.get("email")}\nLink: ${f.get("link")}\n\n${f.get("note") || ""}`;
   location.href = `mailto:demos@nawarecords.com?subject=${encodeURIComponent("Demo — " + f.get("artist"))}&body=${encodeURIComponent(body)}`;
-  $("#form-note").textContent = "Your mail app should open with the demo ready to send.";
+  $("#form-note").textContent = L.t("form.sent");
 });
 $("#newsletter").addEventListener("submit", (e) => {
   e.preventDefault();
-  e.target.innerHTML = `<span style="color:var(--bio);font-size:14px">Thanks — talk soon.</span>`;
+  e.target.innerHTML = `<span style="color:var(--bio);font-size:14px">${L.t("news.thanks")}</span>`;
 });
 $("#year").textContent = new Date().getFullYear();
+
+// language switch: refresh the parts rendered from data
+L.onChange(() => {
+  const feat = [...(window.NAWA_RELEASES || [])].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const fb = $("#featured .f-blurb"); if (fb && feat) fb.textContent = blurbText(feat.blurb);
+  $$("[data-type]").forEach((el) => { el.textContent = typeText(el.dataset.type); });
+  $$("[data-date]").forEach((el) => { el.textContent = fmtDate(el.dataset.date); });
+  const note = $("#form-note"); if (note.textContent) note.textContent = L.t("form.sent");
+});
 
 boot();

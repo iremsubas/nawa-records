@@ -11,7 +11,10 @@ window.NAWA_RELEASES = [
   {
     cat: "NAWA012", title: "Tidal Memory", artist: "Lumen Drift", type: "EP",
     date: "2026-11-28", cover: "",
-    blurb: "Four tracks recorded on a broken tape machine somewhere between the surface and the seabed.",
+    blurb: {
+      tr: "Yüzeyle nehir yatağı arasında bir yerde, bozuk bir kaset makinesine kaydedilmiş dört parça.",
+      en: "Four tracks recorded on a broken tape machine somewhere between the surface and the riverbed."
+    },
     links: { spotify: "#", apple: "#", youtube: "#", bandcamp: "#" }
   },
   { cat: "NAWA011", title: "Koi Pond Dreams", artist: "Mareva", type: "Single", date: "2026-11-07", cover: "", links: { spotify: "#", apple: "#" } },
@@ -23,10 +26,10 @@ window.NAWA_RELEASES = [
 ];
 
 window.NAWA_ARTISTS = [
-  { name: "Lumen Drift", genre: "Ambient / Downtempo", city: "Istanbul", photo: "", links: { instagram: "#", spotify: "#" } },
-  { name: "Mareva", genre: "Dream Pop", city: "Izmir", photo: "", links: { instagram: "#", spotify: "#" } },
+  { name: "Lumen Drift", genre: "Ambient / Downtempo", city: "İstanbul", photo: "", links: { instagram: "#", spotify: "#" } },
+  { name: "Mareva", genre: "Dream Pop", city: "İzmir", photo: "", links: { instagram: "#", spotify: "#" } },
   { name: "Hadal", genre: "Deep Techno", city: "Berlin", photo: "", links: { instagram: "#", spotify: "#" } },
   { name: "Koi Theory", genre: "Leftfield / Breaks", city: "Ankara", photo: "", links: { instagram: "#", spotify: "#" } },
-  { name: "Nautica Noir", genre: "Dark Electronica", city: "Lisbon", photo: "", links: { instagram: "#", spotify: "#" } },
+  { name: "Nautica Noir", genre: "Dark Electronica", city: "Lizbon", photo: "", links: { instagram: "#", spotify: "#" } },
   { name: "Sel", genre: "Organic House", city: "Bodrum", photo: "", links: { instagram: "#", spotify: "#" } },
 ];
