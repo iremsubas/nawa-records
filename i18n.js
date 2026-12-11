@@ -11,7 +11,7 @@ window.NAWA_I18N = {
     "hero.tag": "Akıntıya karşı ses.",
     "hero.scroll": "Dalmak için kaydır",
     "about.eyebrow": "<span>01</span> Biz",
-    "about.title": "Akıntıyla yalnızca<br/><em>ölü balıklar</em> gider.",
+    "about.title": "Sadece ölü balıklar<br/><em>akıntıyı</em> takip eder.",
     "about.lead": "NAWA Records, akıntıya karşı yüzen sanatçılar için bağımsız bir müzik şirketi. Trendlerin peşinden koşmuyoruz, akışa kapılmıyoruz — koi gibi akıntıya karşı yüzüyoruz. Herkesle birlikte sürüklenmek istiyorsan burası senin nehrin değil. Bu sayfayı kapatabilirsin, kimse alınmaz.",
     "story.word": "nevâ <span>ses, ezgi</span>",
     "story.text": "NAWA, adını ses ve ezgi anlamındaki “nevâ”dan ilham alır. Kendi sesini arayan, bulan ve duyurmak isteyen sanatçıları temsil eder. Koi ise bu yolculuğun simgesidir: hareket etmek, direnmek ve dönüşmek.",
