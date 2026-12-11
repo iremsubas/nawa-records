@@ -336,7 +336,7 @@ $("#demo-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
   const body = `Artist: ${f.get("artist")}\nEmail: ${f.get("email")}\nLink: ${f.get("link")}\n\n${f.get("note") || ""}`;
-  location.href = `mailto:demo@nawarecords.com?subject=${encodeURIComponent("Demo — " + f.get("artist"))}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:demos@nawarecords.com?subject=${encodeURIComponent("Demo — " + f.get("artist"))}&body=${encodeURIComponent(body)}`;
   $("#form-note").textContent = L.t("form.sent");
 });
 $("#newsletter").addEventListener("submit", (e) => {
