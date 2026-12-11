@@ -143,7 +143,7 @@
         <form class="demo-form reveal" id="demo-form">
           <label><span data-i18n="form.artist">Sanatçı adı</span><input name="artist" required autocomplete="off" /></label>
           <label><span data-i18n="form.email">E-posta</span><input name="email" type="email" required autocomplete="off" /></label>
-          <label class="full"><span data-i18n="form.link">Gizli link</span><input name="link" type="url" placeholder="https://" required /></label>
+          <label class="full"><span data-i18n="form.link">Gizli link</span><input name="link" type="url" placeholder="https://soundcloud.com/…" required /><small class="field-hint" data-i18n="form.linkHint">Dosya ekleme. SoundCloud, Google Drive ya da Dropbox linki yeter. Linki “bağlantıya sahip olan herkes” dinleyebilecek şekilde paylaş.</small></label>
           <label class="full"><span data-i18n="form.note">Birkaç kelime</span><textarea name="note" rows="3"></textarea></label>
           <button class="btn btn-solid full" type="submit" data-i18n="form.send">Gönder</button>
           <p class="form-note full" id="form-note"></p>
@@ -163,6 +163,7 @@
           <div>
             <h3 data-i18n="contact.demos">Demo</h3>
             <a href="mailto:demos@nawarecords.com">demos@nawarecords.com</a>
+            <p class="contact-hint" data-i18n="contact.demoHint">Sadece link, ek dosya yok.</p>
           </div>
           <div>
             <h3 data-i18n="contact.follow">Takip et</h3>
